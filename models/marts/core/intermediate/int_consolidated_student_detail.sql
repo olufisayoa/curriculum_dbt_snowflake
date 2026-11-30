@@ -144,6 +144,16 @@ Behaviour_Stage AS (
 				PARTITION BY TRIM(S.AcademicYearID), TRIM(S.StudentID) 
 				ORDER BY 
 					T.TutorialDate DESC,
+					CASE 
+						WHEN MT.MeetingTypeName = '4 - Gross Misconduct' THEN 6
+						WHEN MT.MeetingTypeName = 'Stage 3 - Final Written Warning Review' THEN 5
+						WHEN MT.MeetingTypeName = '3 - Final Written Warning' THEN 4
+						WHEN MT.MeetingTypeName = 'Stage 2 - Written Warning Review' THEN 3
+						WHEN MT.MeetingTypeName = '2 - Written Warning' THEN 2
+						WHEN MT.MeetingTypeName = '1 - Verbal Warning' THEN 1
+						WHEN MT.MeetingTypeName = '0 - Partnership Meeting' THEN 0
+						ELSE -1
+					END DESC,
 					T.TutorialID DESC
 			) AS rn
 		FROM {{ ref('stg_promonitor__learnerinformation_tutorial') }} AS T
