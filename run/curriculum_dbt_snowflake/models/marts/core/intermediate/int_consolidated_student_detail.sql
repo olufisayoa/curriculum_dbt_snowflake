@@ -146,10 +146,10 @@ Attendance_Agg AS (
 Behaviour_Stage AS (
 	WITH RankedBehaviour AS (
 		SELECT 
-			md5(cast(coalesce(cast(TRIM(S.AcademicYearID) as TEXT), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast(TRIM(S.StudentID) as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) AS StudentKey,
+			md5(cast(coalesce(cast(TRIM(AY.AcademicYearID) as TEXT), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast(TRIM(S.StudentID) as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) AS StudentKey,
 			MT.MeetingTypeName,
 			ROW_NUMBER() OVER (
-				PARTITION BY TRIM(S.AcademicYearID), TRIM(S.StudentID) 
+				PARTITION BY TRIM(AY.AcademicYearID), TRIM(S.StudentID) 
 				ORDER BY 
 					T.TutorialDate DESC,
 					CASE 
@@ -171,6 +171,9 @@ Behaviour_Stage AS (
 			ON T.TutorialTypeID = MT.MeetingTypeID
 		INNER JOIN CURRICULUM_DB.stg.stg_promonitor__ilp_meetingcategory AS MC 
 			ON MT.MeetingCategoryID = MC.MeetingCategoryID
+		INNER JOIN CURRICULUM_DB.stg.stg_prosolution__academicyear AS AY
+			ON CAST(T.TutorialDate AS DATE) >= CAST(AY.StartDate AS DATE)
+		   AND CAST(T.TutorialDate AS DATE) <= CAST(AY.EndDate AS DATE)
 		WHERE MC.MeetingCategoryName = 'Behaviour Management'
 		AND T.CancelledWhen IS NULL
 		AND COALESCE(T.DidNotTakePlace, 0) = 0
