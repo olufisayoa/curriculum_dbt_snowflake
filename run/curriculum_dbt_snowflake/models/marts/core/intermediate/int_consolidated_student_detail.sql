@@ -151,7 +151,6 @@ Behaviour_Stage AS (
 			ROW_NUMBER() OVER (
 				PARTITION BY TRIM(AY.AcademicYearID), TRIM(S.StudentID) 
 				ORDER BY 
-					T.TutorialDate DESC,
 					CASE 
 						WHEN MT.MeetingTypeName = '4 - Gross Misconduct' THEN 6
 						WHEN MT.MeetingTypeName = 'Stage 3 - Final Written Warning Review' THEN 5
@@ -161,8 +160,7 @@ Behaviour_Stage AS (
 						WHEN MT.MeetingTypeName = '1 - Verbal Warning' THEN 1
 						WHEN MT.MeetingTypeName = '0 - Partnership Meeting' THEN 0
 						ELSE -1
-					END DESC,
-					T.TutorialID DESC
+					END DESC
 			) AS rn
 		FROM CURRICULUM_DB.stg.stg_promonitor__learnerinformation_tutorial AS T
 		INNER JOIN CURRICULUM_DB.stg.stg_promonitor__student AS S 
