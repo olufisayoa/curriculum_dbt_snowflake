@@ -53,7 +53,7 @@ LearningAimClassification AS (
             WHEN la.LEARNING_AIM_REF ILIKE 'Z000%'
                 AND la.LEARNING_AIM_TITLE ILIKE 'Non regulated Adult skills formula funded provision%'
                 AND la.LEARNING_AIM_TITLE ILIKE '%Maths%'
-            THEN 'Pre Maths'
+            THEN 'Prep Maths'
             ELSE NULL
         END AS EMStatus
     FROM {{ ref('stg_prosolution__learningaim') }} AS la
