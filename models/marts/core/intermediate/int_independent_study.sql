@@ -20,7 +20,7 @@ WITH BedeEvents AS (
     INNER JOIN {{ ref('stg_paxton__users') }} AS U
         ON U.UserID = E.UserID
     WHERE E.UserID IS NOT NULL AND E.PeripheralName IN ('Bede - Main - LRC Clock Sign in/Out (In)', 'Bede - Main - LRC Clock Sign in/Out (Out)') 
-    AND U.DepartmentName LIKE '%Students%' AND NOT U.DepartmentName LIKE '%StudentServices%' AND TRIM(U.Field10_50) NOT LIKE 'VS0%' 
+    AND U.DepartmentName ILIKE '%students%' AND U.DepartmentName NOT ILIKE '%studentservices%' AND TRIM(U.Field10_50) NOT LIKE 'VS0%' 
     
 ),
 PairedEvents AS (
